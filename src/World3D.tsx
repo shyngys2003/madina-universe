@@ -2,8 +2,11 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
-export default function World3D() {
+export default function World3D({ selectedPlace }: { selectedPlace: number | null }) {
   const mountRef = useRef<HTMLDivElement>(null);
+  const selectedPlaceRef = useRef<number | null>(selectedPlace);
+
+  useEffect(() => { selectedPlaceRef.current = selectedPlace; }, [selectedPlace]);
 
   useEffect(() => {
     const mount = mountRef.current;
@@ -61,6 +64,15 @@ export default function World3D() {
     ground.position.y = -0.05;
     ground.receiveShadow = true;
     world.add(ground);
+
+    const lake = new THREE.Mesh(
+      new THREE.CircleGeometry(1.1, 48),
+      new THREE.MeshStandardMaterial({ color: 0xa9cde0, roughness: 0.15, metalness: 0.1 })
+    );
+    lake.rotation.x = -Math.PI / 2;
+    lake.scale.set(1.4, 1, 0.8);
+    lake.position.set(-2.6, 0.012, 1.9);
+    world.add(lake);
 
     const hillMaterial = makeMaterial(0x89916a);
     const hill = new THREE.Mesh(
@@ -311,6 +323,12 @@ export default function World3D() {
 
       world.rotation.y += (pointerX - world.rotation.y) * 0.025;
       world.rotation.x += (-pointerY - world.rotation.x) * 0.025;
+
+      const place = selectedPlaceRef.current;
+      const cameraPosition = place === 0 ? new THREE.Vector3(0, 4.2, 10.5) : place === 1 ? new THREE.Vector3(2.8, 4.8, 9.2) : new THREE.Vector3(-3.8, 4.1, 8.2);
+      const lookTarget = place === 0 ? new THREE.Vector3(0, 1.1, 0) : place === 1 ? new THREE.Vector3(0, 0.7, 1.2) : new THREE.Vector3(-2.6, 0, 1.9);
+      camera.position.lerp(cameraPosition, 0.018);
+      camera.lookAt(lookTarget);
 
       renderer.render(scene, camera);
     };
