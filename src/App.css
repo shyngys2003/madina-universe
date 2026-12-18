@@ -365,3 +365,56 @@ h2 { font-size: clamp(48px, 7vw, 72px); letter-spacing: -.035em; }
     height: 300px;
   }
 }
+
+
+/* MADINA refinement — legibility, progression and atmosphere */
+.eyebrow { font-size: 11px; }
+.scroll-hint, .sky-caption, .footer { font-size: 10px; }
+.intro-copy, .section-intro { font-size: 15px; line-height: 1.85; }
+.message-card p, .place-detail p { font-size: 14px; }
+.paper-inner p { font-size: 17px; line-height: 1.65; }
+.paper-inner h3 { font-size: 34px; }
+.letter-ending strong { font-family: 'Caveat', cursive; font-size: 29px; }
+.app-shell { transition: background 1.2s ease, color 1.2s ease; }
+.night-layer { position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 18%, #243b4a 0%, #172a38 72%); transition: opacity 1.2s ease; }
+.app-shell[data-chapter="stars"] .night-layer { opacity: 1; }
+.app-shell[data-chapter="stars"] .topbar { border-color: rgba(255,255,255,.12); }
+.app-shell[data-chapter="stars"] .brand, .app-shell[data-chapter="stars"] .chapter-count { color: #f5e9cc; }
+.app-shell[data-chapter="stars"] .chapter-count span, .app-shell[data-chapter="stars"] .topbar-note { color: #c5d0d0; }
+.app-shell[data-chapter="stars"] .eyebrow { color: #d4c49b; }
+.app-shell[data-chapter="stars"] h2 { color: #f4eddd; }
+.app-shell[data-chapter="stars"] .section-intro { color: #c2cbd0; }
+.app-shell[data-chapter="stars"] .sky-panel { background: transparent; box-shadow: none; border: 1px solid rgba(255,255,255,.08); }
+.app-shell[data-chapter="world"] .night-layer { opacity: 0; }
+.chapter-dots { display: flex; align-items: center; gap: 7px; }
+.chapter-dots span { width: 6px; height: 6px; border-radius: 20px; background: #cbbda7; transition: width .35s, background .35s; }
+.chapter-dots span.active { width: 22px; background: #713b49; }
+.big-star { min-width: 54px; min-height: 54px; justify-content: center; }
+.big-star.seen { color: #fff8d8; filter: drop-shadow(0 0 12px rgba(255,235,164,.8)); }
+.constellation-heart { position: absolute; inset: 8% 10%; width: 80%; height: 80%; overflow: visible; pointer-events: none; }
+.constellation-heart path { fill: none; stroke: rgba(255,238,174,.68); stroke-width: 1.4; stroke-dasharray: 500; animation: draw-constellation 2s ease forwards; }
+@keyframes draw-constellation { from { stroke-dashoffset: 500; opacity: 0; } to { stroke-dashoffset: 0; opacity: 1; } }
+.primary-button:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+.primary-button:not(:disabled) { animation: button-breathe 4.5s ease-in-out infinite; }
+@keyframes button-breathe { 50% { box-shadow: 0 10px 30px rgba(113,59,73,.25); } }
+.intro-orbit { animation: orbit-drift 12s ease-in-out infinite alternate; }
+@keyframes orbit-drift { to { transform: translate3d(5px,-7px,0) rotate(4deg); } }
+.envelope-wrap { transition: height .8s ease; }
+.envelope-wrap.opened { height: auto; min-height: 500px; padding-bottom: 195px; }
+.envelope-wrap.opened .letter-paper { position: relative; top: 0; left: auto; right: auto; width: 100%; height: auto; min-height: 300px; margin: 0 auto; transform: translateY(-12px); overflow: visible; z-index: 3; }
+.envelope-wrap.opened .envelope { opacity: 0; transform: translateY(85px); transition: opacity .65s ease, transform .8s ease; pointer-events: none; }
+.paper-inner { background: repeating-linear-gradient(transparent 0 31px, rgba(169,205,224,.2) 32px 33px), #fffdf6; }
+.falling-petals { position: absolute; z-index: 4; inset: 0; overflow: hidden; pointer-events: none; }
+.falling-petals i { position: absolute; top: -18px; width: 10px; height: 15px; border-radius: 90% 0 90% 0; background: rgba(183,115,126,.7); animation: petal-fall 6s linear infinite; }
+@keyframes petal-fall { to { transform: translate3d(25px,560px,0) rotate(440deg); opacity: 0; } }
+.world3d-container { transition: filter .7s ease; }
+@media (max-width: 650px) {
+  .intro-copy, .section-intro { font-size: 14px; }
+  .place-grid { display: flex; gap: 10px; overflow-x: auto; padding: 3px 2px 12px; scroll-snap-type: x mandatory; }
+  .place-card { flex: 0 0 min(82vw, 290px); scroll-snap-align: center; }
+  .big-star { min-width: 58px; min-height: 58px; }
+  .envelope-wrap.opened { min-height: 550px; padding-bottom: 170px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+}
