@@ -161,6 +161,7 @@ function App() {
 
             <div className="sky-panel">
               <div className="sky-glow" />
+              <span className="shooting-star" aria-hidden="true" />
               {Array.from({ length: 34 }).map((_, i) => (
                 <span
                   className="tiny-star"
