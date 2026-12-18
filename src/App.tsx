@@ -67,11 +67,14 @@ function App() {
   const [selectedStar, setSelectedStar] = useState<number | null>(null);
   const [selectedPlace, setSelectedPlace] = useState<number | null>(null);
   const [letterOpened, setLetterOpened] = useState(false);
+  const [seen, setSeen] = useState<number[]>([]);
+  const allStarsFound = seen.length === starMessages.length;
 
   const goTo = (next: Chapter) => {
     setChapter(next);
     setSelectedStar(null);
     setSelectedPlace(null);
+    if (next === "stars") setSeen([]);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -82,7 +85,8 @@ function App() {
   };
 
   return (
-    <main className="app-shell">
+    <main className="app-shell" data-chapter={chapter}>
+      <div className="night-layer" aria-hidden="true" />
       <div className="ambient ambient-one" />
       <div className="ambient ambient-two" />
 
@@ -94,6 +98,9 @@ function App() {
         <div className="topbar-note">
           <Sparkles size={14} />
           <span>A universe made for you</span>
+        </div>
+        <div className="chapter-dots" aria-label={`Глава ${chapter === "intro" ? 1 : chapter === "stars" ? 2 : chapter === "world" ? 3 : 4} из 4`}>
+          {(["intro", "stars", "world", "letter"] as Chapter[]).map((item) => <span key={item} className={chapter === item ? "active" : ""} />)}
         </div>
         <span className="chapter-count">
           {chapter === "intro" ? "00" : chapter === "stars" ? "01" : chapter === "world" ? "02" : "03"}
@@ -168,15 +175,20 @@ function App() {
               {starMessages.map((message, index) => (
                 <button
                   key={message.title}
-                  className={`big-star big-star-${index + 1} ${selectedStar === index ? "active" : ""}`}
-                  onClick={() => setSelectedStar(index)}
+                  className={`big-star big-star-${index + 1} ${selectedStar === index ? "active" : ""} ${seen.includes(index) ? "seen" : ""}`}
+                  onClick={() => { setSelectedStar(index); setSeen((current) => current.includes(index) ? current : [...current, index]); }}
                   aria-label={message.title}
                 >
                   <Star size={index === 1 ? 31 : 25} fill="currentColor" />
                   <span>{message.title}</span>
                 </button>
               ))}
-              <div className="sky-caption">FOUR LITTLE THINGS I ADORE</div>
+              {allStarsFound && (
+                <svg className="constellation-heart" viewBox="0 0 520 300" aria-hidden="true">
+                  <path d="M104 85 L416 68 L375 235 L145 230 Z M104 85 Q260 8 416 68" />
+                </svg>
+              )}
+              <div className="sky-caption">{`НАЙДЕНО ${seen.length} / 4 · FOUR LITTLE THINGS I ADORE`}</div>
             </div>
 
             <AnimatePresence mode="wait">
@@ -197,8 +209,8 @@ function App() {
               )}
             </AnimatePresence>
 
-            <button className="primary-button" onClick={nextChapter}>
-              Открыть наш маленький мир <ArrowRight size={17} />
+            <button className="primary-button" onClick={nextChapter} disabled={!allStarsFound}>
+              {allStarsFound ? <>Открыть наш маленький мир <ArrowRight size={17} /></> : <>Найдено {seen.length} / 4 <LockKeyhole size={15} /></>}
             </button>
           </motion.section>
         )}
@@ -218,7 +230,7 @@ function App() {
               <br />Выбери одно и загляни внутрь.
             </p>
 
-      <World3D />
+      <World3D selectedPlace={selectedPlace} />
 
             <div className="place-grid">
               {places.map((place, index) => (
@@ -301,6 +313,7 @@ function App() {
                 <div className="envelope-flap" />
                 <div className="wax-seal"><Heart size={21} fill="currentColor" /></div>
               </div>
+              {letterOpened && <div className="falling-petals" aria-hidden="true">{Array.from({ length: 12 }, (_, i) => <i key={i} style={{ left: `${(i * 29) % 100}%`, animationDelay: `${(i % 6) * 0.45}s` }} />)}</div>}
             </div>
 
             {!letterOpened ? (
