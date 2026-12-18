@@ -422,3 +422,23 @@ h2 { font-size: clamp(48px, 7vw, 72px); letter-spacing: -.035em; }
 .shooting-star { position:absolute; top:18%; left:-12%; width:90px; height:1px; z-index:0; opacity:0; background:linear-gradient(90deg,transparent,rgba(255,246,210,.95)); transform:rotate(-22deg); animation:shooting-star 9s ease-in-out infinite; }
 .shooting-star::after { content:''; position:absolute; right:0; top:-1.5px; width:4px; height:4px; border-radius:50%; background:#fff8df; box-shadow:0 0 10px 3px rgba(255,240,190,.8); }
 @keyframes shooting-star { 0%,72%,100% { transform:translate(0,0) rotate(-22deg); opacity:0; } 76% { opacity:1; } 88% { transform:translate(125vw,210px) rotate(-22deg); opacity:0; } }
+
+
+/* Cinematic garden presentation */
+.world3d-container {
+  height: 430px;
+  border: 1px solid rgba(255, 255, 255, .42);
+  border-radius: 10px;
+  background:
+    radial-gradient(ellipse at 76% 17%, rgba(255, 238, 190, .48), transparent 23%),
+    linear-gradient(180deg, #b9d7dc 0%, #d9e5dc 47%, #e8e5ce 76%, #c6cda4 100%);
+  box-shadow:
+    0 24px 65px rgba(69, 79, 60, .15),
+    0 4px 14px rgba(255, 255, 255, .42) inset;
+}
+.world3d-container canvas {
+  filter: saturate(.94) contrast(1.025);
+}
+@media (max-width: 650px) {
+  .world3d-container { height: 330px; border-radius: 8px; }
+}
