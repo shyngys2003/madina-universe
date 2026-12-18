@@ -325,8 +325,8 @@ export default function World3D({ selectedPlace }: { selectedPlace: number | nul
       world.rotation.x += (-pointerY - world.rotation.x) * 0.025;
 
       const place = selectedPlaceRef.current;
-      const cameraPosition = place === 0 ? new THREE.Vector3(0, 4.2, 10.5) : place === 1 ? new THREE.Vector3(2.8, 4.8, 9.2) : new THREE.Vector3(-3.8, 4.1, 8.2);
-      const lookTarget = place === 0 ? new THREE.Vector3(0, 1.1, 0) : place === 1 ? new THREE.Vector3(0, 0.7, 1.2) : new THREE.Vector3(-2.6, 0, 1.9);
+      const cameraPosition = place === 1 ? new THREE.Vector3(2.8, 4.8, 9.2) : place === 2 ? new THREE.Vector3(-3.8, 4.1, 8.2) : new THREE.Vector3(0, 4.2, 10.5);
+      const lookTarget = place === 1 ? new THREE.Vector3(0, 0.7, 1.2) : place === 2 ? new THREE.Vector3(-2.6, 0, 1.9) : new THREE.Vector3(0, 1.1, 0);
       camera.position.lerp(cameraPosition, 0.018);
       camera.lookAt(lookTarget);
 
